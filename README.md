@@ -78,7 +78,7 @@ Application preferences and settings in one workspace.
 ## ◈ INTERFACE PREVIEW
 
 <p align="center">
-  <img src="assets/screenshots/main-window.png" width="90%" alt="ServerEtcher Main Interface">
+  <img src="assets/screenshots/main-window.svg" width="90%" alt="ServerEtcher Main Interface">
 </p>
 
 <p align="center">
