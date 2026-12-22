@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ServerEtcher Gateway</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">V</div><div><b>ServerEtcher</b><small>GATEWAY 1.1.0</small></div></div>
+  <nav>
+    <button class="nav active" data-page="overview">◈ <span>نمای کلی</span></button>
+    <button class="nav" data-page="routing">⇄ <span>مسیریابی</span></button>
+    <button class="nav" data-page="history">◷ <span>تاریخچه اتصال</span></button>
+    <button class="nav" data-page="system">▦ <span>وضعیت سیستم</span></button>
+    <button class="nav" data-page="settings">⚙ <span>تنظیمات</span></button>
+    <button class="nav" data-page="logs">≡ <span>رخدادها</span></button>
+  </nav>
+  <div class="side-note"><i></i> داشبورد محلی فعال است</div>
+</aside>
+<main class="main">
+<header class="header"><div><p class="eyebrow">SERVERETCHER NETWORK / CONTROL CENTER</p><h1 id="pageTitle">نمای کلی</h1></div><div class="header-right"><span class="local-tag">LOCAL MONITOR</span><button class="refresh" id="refresh">↻ بروزرسانی</button></div></header>
+
+<section class="page active" id="overview">
+  <div class="welcome"><div><span class="eyebrow">SERVER MONITOR</span><h2>مرکز کنترل سرور Minecraft</h2><p>پایش زنده Paper و وضعیت سیستم میزبان</p></div><div class="big-status" id="status"><i></i><b>در حال بررسی</b></div></div>
+  <div class="cards">
+    <article class="metric"><label>وضعیت Backend</label><strong id="online">—</strong><small>TCP Health Check</small></article>
+    <article class="metric"><label>آدرس محلی Paper</label><strong class="smaller" id="endpoint">—</strong><small>Local Backend</small></article>
+    <article class="metric"><label>زمان پاسخ</label><strong id="latency">—</strong><small>میلی‌ثانیه</small></article>
+    <article class="metric"><label>مصرف RAM</label><strong id="ram">—</strong><small>در صورت پشتیبانی سیستم</small></article>
+  </div>
+  <div class="columns">
+    <article class="panel"><div class="panel-title"><div><h3>سلامت اتصال</h3><p>آخرین بررسی TCP سرور</p></div><span class="pulse"></span></div><div class="info-row"><span>آخرین بررسی</span><b id="checked">—</b></div><div class="info-row"><span>نتیجه</span><b id="message" class="ltr">—</b></div><div class="info-row"><span>نسخه برنامه</span><b>1.1.0</b></div></article>
+    <article class="panel"><div class="panel-title"><div><h3>آمادگی Gateway</h3><p>وضعیت اجزای معماری</p></div></div><div class="info-row"><span>داشبورد محلی</span><b class="good">فعال</b></div><div class="info-row"><span>Backend Paper</span><b id="backendReady">در حال بررسی</b></div><div class="info-row"><span>Public IP Routing</span><b class="warn">پیکربندی نشده</b></div><div class="info-row"><span>Managed Gateway</span><b class="warn">متصل نیست</b></div></article>
+  </div>
+  <div class="notice">این نسخه ابزار پایش و مدیریت محلی است؛ تونل عمومی یا مسیریابی اینترنتی ایجاد نمی‌کند. برای انتشار عمومی از زیرساخت مدیریت‌شده و مجاز استفاده کنید.</div>
+</section>
+
+<section class="page" id="routing">
+  <div class="panel"><div class="panel-title"><div><h3>معماری مسیر اتصال</h3><p>نمایش اجزای مسیر موردنیاز ServerEtcher</p></div><span class="pill warn">در انتظار Gateway مجاز</span></div>
+    <div class="route-flow"><div class="route-node"><b>بازیکن Minecraft</b><small>Java Edition</small></div><div class="arrow">↓</div><div class="route-node"><b>IP عمومی اختصاصی</b><small>نیازمند تأیید مالکیت و مسیریابی</small></div><div class="arrow">↓</div><div class="route-node"><b>Managed TCP Gateway</b><small>هنوز متصل نشده</small></div><div class="arrow">↓</div><div class="route-node"><b>Paper Backend</b><small id="routeBackend">127.0.0.1:25565</small></div></div>
+  </div>
+  <div class="columns">
+    <article class="panel"><h3>وضعیت مسیریابی</h3><div class="info-row"><span>Backend محلی</span><b class="good">قابل پایش</b></div><div class="info-row"><span>Gateway عمومی</span><b class="warn">تنظیم نشده</b></div><div class="info-row"><span>IP اختصاصی قابل استفاده</span><b class="warn">تأیید نشده</b></div><div class="info-row"><span>اتصال بازیکنان اینترنتی</span><b class="warn">آماده نیست</b></div></article>
+    <article class="panel"><h3>شرایط اتصال عمومی</h3><ul class="checklist"><li>تأیید کتبی ISP برای IP و مسیریابی</li><li>درگاه TCP مدیریت‌شده با IP اختصاصی</li><li>ارتباط خصوصی و امن با Backend</li><li>آزمون سازگاری Minecraft Java</li></ul></article>
+  </div>
+</section>
+
+<section class="page" id="history"><div class="panel"><div class="panel-title"><div><h3>تاریخچه بررسی‌ها</h3><p>آخرین ۱۰۰ بررسی ذخیره‌شده</p></div></div><div class="table-wrap"><table><thead><tr><th>زمان</th><th>وضعیت</th><th>مقصد</th><th>تأخیر</th><th>پیام</th></tr></thead><tbody id="historyRows"><tr><td colspan="5">در انتظار داده…</td></tr></tbody></table></div></div></section>
+
+<section class="page" id="system"><div class="cards"><article class="metric"><label>نام میزبان</label><strong class="smaller" id="hostname">—</strong></article><article class="metric"><label>سیستم‌عامل</label><strong class="smaller" id="platform">—</strong></article><article class="metric"><label>نسخه Python</label><strong id="python">—</strong></article><article class="metric"><label>مصرف CPU</label><strong id="cpu">—</strong></article></div><div class="panel"><h3>اطلاعات میزبان</h3><p class="muted" id="systemNote">در حال دریافت اطلاعات…</p></div></section>
+
+<section class="page" id="settings"><div class="panel settings-panel"><h3>تنظیمات Backend</h3><p class="muted">در این نسخه فقط Paper روی همین دستگاه قابل انتخاب است.</p><form id="settingsForm"><label>Backend Host<input name="mc_host" value="127.0.0.1" required></label><label>Backend Port<input name="mc_port" type="number" min="1" max="65535" value="25565" required></label><button class="refresh" type="submit">ذخیره تنظیمات</button><span id="settingsMessage"></span></form></div><div class="notice">برای امنیت، داشبورد فقط روی 127.0.0.1 اجرا می‌شود و Backend راه‌دور در این نسخه پذیرفته نمی‌شود.</div></section>
+
+<section class="page" id="logs"><div class="panel"><div class="panel-title"><div><h3>رخدادهای برنامه</h3><p>رویدادهای ذخیره‌شده در SQLite</p></div></div><div id="eventList" class="event-list">در انتظار داده…</div></div></section>
+<footer>SERVERETCHER NETWORK <span>•</span> GATEWAY CONTROL CENTER 1.1.0</footer>
+</main></div>
+<script src="/static/app.js"></script>
+</body></html>

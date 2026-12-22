@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12"><title>ServerEtcher Control Center 3.1.0</title>
+<link rel="preload" href="/static/fonts/ServerEtcherArabic-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="mark">V</div><div><b>ServerEtcher</b><small>CONTROL CENTER · 3.1.0</small></div></div>
+  <div class="side-label">مرکز کنترل</div>
+  <nav>
+    <a class="active" href="#overview"><span>◈</span> نمای کلی</a>
+    <a href="#network"><span>◎</span> شبکه و IP</a>
+    <a href="#services"><span>▣</span> سرویس‌ها</a>
+    <a href="#builder"><span>✦</span> ساخت سرور</a>
+    <a href="#manager"><span>⚙</span> مدیریت سرورها</a>
+    <a href="#hosting"><span>⌂</span> میزبانی و وب‌سایت</a>
+    <a href="#system"><span>▤</span> منابع سیستم</a>
+    <a href="#history"><span>⌁</span> تاریخچه</a>
+    <a href="#events"><span>☷</span> رویدادها</a>
+    <a href="#about"><span>ⓘ</span> درباره</a>
+  </nav>
+  <div class="side-status"><i></i><div><b>پایش محلی فعال</b><small>LOCAL MONITORING</small></div></div>
+  <div class="sidefoot">SERVERETCHER NETWORK TOOLS</div>
+</aside>
+<main>
+<header>
+  <div><div class="eyebrow"><i></i> SERVER CONTROL CENTER / LOCAL <span class="build-chip">DESKTOP EDITION · 3.1.0</span></div><h1>مرکز کنترل و ساخت سرور ServerEtcher</h1><p>وضعیت شبکه، سرویس‌ها و منابع سیستم در یک نگاه</p></div>
+  <div class="headright"><div class="window-state"><i></i> پنجرهٔ اختصاصی دسکتاپ</div><div class="live-clock"><small>زمان محلی</small><b id="clock">--:--:--</b></div><button id="refreshBtn" onclick="refresh(true)"><span>↻</span> بروزرسانی</button></div>
+</header>
+<section id="overview" class="hero-grid">
+  <article class="ip-card"><div class="card-top"><span class="eyebrow">PUBLIC IP DETECTION</span><span class="live-tag"><i></i> LIVE</span></div><label>IP عمومی اینترنت</label><strong id="ip">در حال بررسی…</strong><div class="ip-actions"><button class="copy-btn" onclick="copyIP()">▣ کپی IP</button><small id="ipmeta">در انتظار پاسخ سرویس تشخیص IP</small></div><div class="ip-foot"><span id="ipversion">IPv —</span><span id="ipchecked">آخرین بررسی: --</span></div></article>
+  <article class="metric"><div class="metric-icon cyan">⌁</div><label>پینگ اینترنت</label><strong id="ping">-- ms</strong><small id="pingmeta">Target: 1.1.1.1</small><div class="mini-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+  <article class="metric"><div class="metric-icon violet">▣</div><label>Minecraft / Paper</label><strong id="mc" class="status">--</strong><small>127.0.0.1:25565</small><div class="metric-bottom"><span class="dot" id="mcdot"></span><span id="mclabel">در انتظار بررسی</span></div></article>
+  <article class="metric"><div class="metric-icon green">⌂</div><label>وب‌سایت / Apache</label><strong id="web" class="status">--</strong><small>127.0.0.1:80</small><div class="metric-bottom"><span class="dot" id="webdot"></span><span id="weblabel">در انتظار بررسی</span></div></article>
+</section>
+<section id="network" class="panel">
+  <div class="sectionhead"><div><h2>شبکه و مسیر ارتباطی</h2><p>تشخیص آدرس خروجی و کیفیت اتصال</p></div><span class="tag">NETWORK DIAGNOSTICS</span></div>
+  <div class="grid three">
+    <div class="subcard"><div class="sub-icon">◎</div><label>تشخیص IP عمومی</label><b id="ipdetail">--</b><small id="ipsource">منبع: --</small></div>
+    <div class="subcard"><div class="sub-icon">⇄</div><label>وضعیت Gateway</label><b id="gateway" class="amber">فقط محلی</b><small>هیچ تونل یا پراکسی ورودی فعال نیست</small></div>
+    <div class="subcard"><div class="sub-icon">◷</div><label>آخرین بررسی</label><b id="lastcheck">--</b><small>به‌روزرسانی خودکار هر ۱۰ ثانیه</small></div>
+  </div>
+  <div class="notice"><b>نکته شبکه:</b> IP نمایش‌داده‌شده، آدرس خروجی اینترنت است؛ لزوماً IP قابل اتصال مستقیم به دستگاه نیست. این داشبورد عمداً فقط روی همین کامپیوتر در دسترس است و قابلیت انتشار عمومی، تونل ورودی یا تغییر تنظیمات روتر ندارد.</div>
+</section>
+<section id="services" class="panel">
+  <div class="sectionhead"><div><h2>سلامت سرویس‌ها</h2><p>بررسی اتصال TCP محلی روی همین دستگاه</p></div><span class="tag">LOCAL SERVICES</span></div>
+  <div class="service"><div class="service-icon mc-icon">M</div><div class="service-name"><b>Paper Minecraft</b><small>Game service · TCP 25565</small></div><span id="mc2" class="pill">--</span><span id="mclat" class="latency">--</span></div>
+  <div class="service"><div class="service-icon web-icon">W</div><div class="service-name"><b>Apache Website</b><small>Web service · TCP 80</small></div><span id="web2" class="pill">--</span><span id="weblat" class="latency">--</span></div>
+</section>
+<section id="builder" class="panel">
+  <div class="sectionhead"><div><h2>ساخت سرور جدید</h2><p>انتخاب نسخه، حافظه و نوع میزبانی؛ دانلود Paper از منبع رسمی</p></div><span class="tag">SERVER BUILDER</span></div>
+  <div class="builder-grid">
+    <label>نام سرور<input id="serverName" value="ServerEtcher" maxlength="40"></label>
+    <label>نسخه Minecraft<select id="serverVersion"><option>1.8.8</option><option>1.12.2</option><option>1.16.5</option><option>1.18.2</option><option>1.19.4</option><option>1.20.1</option><option selected>1.20.4</option><option>1.21.1</option><option>1.21.4</option></select></label>
+    <label>RAM اختصاصی (MB)<input id="serverRam" type="number" min="1024" max="8192" step="256" value="2048"></label>
+    <label>نوع سرور<select id="serverMode"><option value="local">Local — فقط همین کامپیوتر</option><option value="private">Private — خصوصی</option><option value="home">Home — شبکهٔ خانگی</option><option value="public">Public — بسته برای هاست عمومی</option></select></label>
+  </div>
+  <div class="notice"><b>مهم:</b> برای اجرای واقعی باید Java سازگار نصب باشد. بعد از ساخت، فایل EULA را بخوانید و فقط در صورت موافقت آن را فعال کنید. حالت Public بستهٔ آمادهٔ انتقال به هاست/VPS مدیریت‌شده می‌سازد و سرور را از لپ‌تاپ خانگی در اینترنت منتشر نمی‌کند.</div>
+  <div class="builder-actions"><button onclick="createServer()">✦ ساخت و دانلود فایل‌های سرور</button><span id="builderStatus">پوشهٔ ذخیره‌سازی: در حال دریافت…</span></div>
+</section>
+<section id="manager" class="panel">
+  <div class="sectionhead"><div><h2>مدیریت سرورها</h2><p>اجرا، توقف، کنسول و افزونه‌های سرورهای ساخته‌شده</p></div><button class="ghost" onclick="loadServers()">↻ تازه‌سازی</button></div>
+  <div class="manager-toolbar"><input id="serverSearch" type="search" placeholder="جستجوی سرور بر اساس نام…" oninput="filterServers()"><button class="ghost" onclick="loadServers()">↻ تازه‌سازی فهرست</button></div><div id="serverList" class="server-list">در حال بارگذاری…</div>
+  <div class="notice"><b>مدیریت افزونه‌ها:</b> فایل‌های JAR افزونه را فقط از سازندهٔ معتبر تهیه کنید و در پوشهٔ plugins سرور قرار دهید. افزونه‌ها کد اجرایی هستند؛ پس از تهیهٔ بکاپ و با بررسی منبع آن‌ها نصب کنید.</div>
+</section>
+<section id="hosting" class="panel">
+  <div class="sectionhead"><div><h2>مرکز میزبانی Minecraft و وب‌سایت</h2><p>انتخاب سیاست میزبانی، بررسی پیش‌نیازها و اجرای وب‌سایت محلی</p></div><span class="tag">HOSTING CENTER</span></div>
+  <div class="builder-grid">
+    <label>حالت کلی میزبانی<select id="hostingMode"><option value="local">Local — فقط همین دستگاه</option><option value="private">Private — خصوصی</option><option value="home">Home — میزبانی محلی خانگی</option><option value="public">Public — استقرار روی میزبان عمومی مدیریت‌شده</option></select></label>
+    <label>مسیر پوشهٔ وب‌سایت<input id="websiteDir" placeholder="مثلاً C:\xampp\htdocs\serveretcher"></label>
+    <label>پورت اجرای محلی<input id="websitePort" type="number" min="1024" max="65535" value="8088"></label>
+  </div>
+  <div class="builder-actions"><button onclick="saveHostingSettings()">ذخیره تنظیمات</button><button class="ghost" onclick="applyHostingProfile()">اعمال پروفایل به سرویس‌ها</button><button class="ghost" onclick="loadHosting()">بررسی دوبارهٔ سیستم</button><span id="hostingStatus">در حال بررسی…</span></div>
+  <div class="grid two" style="margin-top:18px"><div class="subcard"><b>وب‌سایت محلی</b><p id="websiteState">متوقف</p><div class="builder-actions"><button onclick="websiteAction('start')">اجرای وب‌سایت</button><button class="ghost" onclick="websiteAction('stop')">توقف</button><button class="ghost" onclick="exportWebsiteBundle()">ساخت بستهٔ انتقال Public</button></div><a id="websiteLink" target="_blank" rel="noopener"></a></div><div class="subcard"><b>پیش‌نیازهای سیستم</b><div id="dependencyList">در حال بررسی…</div></div></div>
+  <div class="subcard" style="margin-top:16px"><b>مشخصات و ظرفیت دستگاه</b><div id="machineSummary">در حال بررسی…</div></div>
+  <div class="notice" style="margin-top:16px"><b>دربارهٔ Public:</b> حالت عمومی در این نسخه تنظیمات روتر، فایروال، DNS یا تونل را تغییر نمی‌دهد و IP خانگی را در معرض اینترنت قرار نمی‌دهد. برای اتصال دوستان، بستهٔ Minecraft یا وب‌سایت باید روی میزبان عمومیِ مجاز مستقر شود. Private و Home نیز در این برنامه به معنی مدیریت محلی‌اند، نه تضمین دسترسی از بیرون شبکه.</div>
+  <div id="installRecommendations" class="events"></div><div class="notice" id="deploymentStatus" style="margin-top:14px">وضعیت استقرار عمومی: در حال بررسی…</div>
+</section>
+<section id="system" class="panel">
+  <div class="sectionhead"><div><h2>منابع سیستم</h2><p>مصرف لحظه‌ای دستگاه میزبان</p></div><span class="tag">HARDWARE MONITOR</span></div>
+  <div class="grid three">
+    <div class="gauge"><div class="ghead"><span class="g-icon">⌘</span><b>پردازنده CPU</b><strong id="cpu">--%</strong></div><div class="bar"><i id="cpubar"></i></div><small>درصد استفاده از پردازنده</small></div>
+    <div class="gauge"><div class="ghead"><span class="g-icon">▤</span><b>حافظه RAM</b><strong id="ram">--%</strong></div><div class="bar"><i id="rambar"></i></div><small id="ramtext">--</small></div>
+    <div class="gauge"><div class="ghead"><span class="g-icon">▱</span><b>فضای دیسک</b><strong id="disk">--%</strong></div><div class="bar"><i id="diskbar"></i></div><small id="disktext">--</small></div>
+  </div>
+  <div class="uptime-row"><span>مدت روشن بودن سیستم</span><b id="uptime">--</b><span>زمان شروع سیستم: <b id="boottime">--</b></span></div>
+</section>
+<section id="history" class="panel"><div class="sectionhead"><div><h2>تاریخچه پینگ</h2><p>نمونه‌های اخیر تأخیر اینترنت</p></div><span class="tag">LATENCY HISTORY</span></div><div id="chart" class="chart"><span>در انتظار داده…</span></div><div class="chart-legend"><span><i></i> پینگ بر حسب میلی‌ثانیه</span><small id="chartmeta">آخرین ۴۵ نمونه</small></div></section>
+<section id="events" class="panel"><div class="sectionhead"><div><h2>رویدادهای اخیر</h2><p>تغییر وضعیت سرویس‌ها و شبکه</p></div><button class="ghost" onclick="loadEvents()">↻ تازه‌سازی</button></div><div id="eventslist" class="events">هنوز رویدادی ثبت نشده است.</div></section>
+<section id="about" class="panel about"><div class="about-mark">V</div><div><h2>ServerEtcher Control Center <span>v3.1.0</span></h2><p>ابزار محلی پایش شبکه و سرویس‌های ServerEtcher · گزارش‌ها در SQLite روی همین دستگاه ذخیره می‌شوند.</p><a href="/api/report" target="_blank" rel="noopener">مشاهده گزارش JSON ↗</a></div></section>
+<footer><span>SERVERETCHER GATEWAY</span><span>SERVER BUILDER & LOCAL HOSTING & CONTROL · v3.1.0</span></footer>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body></html>
