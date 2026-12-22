@@ -1,7 +1,7 @@
 # ⚡ ServerEtcher
 
 <p align="center">
-  <img src="assets/banner.png" alt="ServerEtcher Banner" width="100%">
+  <img src="assets/banner.svg" alt="ServerEtcher Banner" width="100%">
 </p>
 
 <h1 align="center">SERVERETCHER</h1>
