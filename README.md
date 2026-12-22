@@ -1,117 +1,127 @@
 # ⚡ ServerEtcher
 
-### A Modern Desktop Application for Minecraft Server Management
+<p align="center">
+  <img src="assets/banner.png" alt="ServerEtcher Banner" width="100%">
+</p>
+
+<h1 align="center">SERVERETCHER</h1>
+
+<h3 align="center">Your Minecraft Server. Your Control.</h3>
 
 <p align="center">
-  <strong>Manage. Configure. Launch.</strong>
+  A modern desktop experience for managing and configuring Minecraft servers.
   <br>
-  A desktop experience designed to make Minecraft server management simpler and more organized.
+  <strong>Simple workflows. Powerful control. One workspace.</strong>
 </p>
 
 <p align="center">
-  ![Version](https://img.shields.io/badge/version-1.0.0-7C3AED?style=for-the-badge)
-  ![Build](https://img.shields.io/badge/build-359-2563EB?style=for-the-badge)
-  ![License](https://img.shields.io/badge/license-MIT-22C55E?style=for-the-badge)
-  ![Platform](https://img.shields.io/badge/platform-Desktop-64748B?style=for-the-badge)
+  <a href="../../releases">
+    <img src="https://img.shields.io/badge/DOWNLOAD-LATEST%20RELEASE-7C3AED?style=for-the-badge&logo=github&logoColor=white" alt="Download">
+  </a>
+  <a href="../../issues">
+    <img src="https://img.shields.io/badge/REPORT-AN%20ISSUE-252525?style=for-the-badge&logo=github" alt="Issues">
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/VERSION-1.0.0-8B5CF6?style=flat-square">
+  <img src="https://img.shields.io/badge/BUILD-359-3B82F6?style=flat-square">
+  <img src="https://img.shields.io/badge/LICENSE-MIT-22C55E?style=flat-square">
+  <img src="https://img.shields.io/badge/STATUS-INITIAL%20RELEASE-64748B?style=flat-square">
 </p>
 
 ---
 
-## ✨ Overview
+## ◈ THE PROJECT
 
-**ServerEtcher** is a desktop application focused on providing a convenient and organized environment for Minecraft server management.
+ServerEtcher is a desktop application built around one idea:
 
-Its goal is to bring essential server-related workflows into one application, with an interface designed for clarity, accessibility, and ease of use.
+**Minecraft server management should feel organized, accessible, and effortless.**
 
-## 🚀 Features
+Instead of relying on scattered workflows, ServerEtcher aims to provide a unified desktop environment for working with Minecraft server configurations and related management tasks.
 
-- 🖥️ **Desktop Interface** — A dedicated graphical interface.
-- ⚙️ **Server Configuration** — Manage available server settings.
-- 📦 **Server Management** — Organize server-related workflows.
-- 🎛️ **Application Settings** — Configure application preferences.
-- 🧩 **Modular Foundation** — Designed with future improvements in mind.
+Whether you're organizing your server environment or adjusting its available settings, ServerEtcher is designed to keep the experience clear and straightforward.
 
-> Feature availability may vary depending on the current release.
+## ✦ CORE EXPERIENCE
 
-## 📸 Screenshots
+<table>
+<tr>
+<td width="50%">
 
-Screenshots will be added here.
+### 🖥️ Desktop Experience
+A dedicated graphical interface designed for desktop workflows.
 
-<!-- Add screenshots:
-![Main Window](assets/screenshots/main-window.png)
--->
+</td>
+<td width="50%">
 
-## 📥 Download
+### ⚙️ Configuration
+An organized environment for available application and server settings.
 
-Get the latest release from the GitHub Releases page:
+</td>
+</tr>
+<tr>
+<td width="50%">
 
-[**Download ServerEtcher →**](../../releases)
+### 📦 Server Management
+A central place for supported server-related operations.
 
-## 🛠️ Installation
+</td>
+<td width="50%">
 
-1. Open the Releases page.
-2. Download the latest available package.
-3. Extract the downloaded archive if required.
-4. Follow the installation instructions included with the release.
-5. Launch ServerEtcher.
+### 🎛️ Customization
+Application preferences and settings in one workspace.
 
-## 🧭 Project Information
+</td>
+</tr>
+</table>
 
-| Information | Value |
-|---|---|
+## ◈ INTERFACE PREVIEW
+
+<p align="center">
+  <img src="assets/screenshots/main-window.png" width="90%" alt="ServerEtcher Main Interface">
+</p>
+
+<p align="center">
+  <sub>Interface preview — screenshots will be added in a future update.</sub>
+</p>
+
+## 🚀 GET STARTED
+
+### Download
+
+The latest available version can be found on the Releases page.
+
+<p align="center">
+  <a href="../../releases">
+    <img src="https://img.shields.io/badge/GET%20SERVERETCHER-Download%20Now-7C3AED?style=for-the-badge&logo=github" alt="Get ServerEtcher">
+  </a>
+</p>
+
+### Installation
+
+1. Visit the Releases section.
+2. Select the latest stable release.
+3. Download the appropriate package.
+4. Extract the archive if necessary.
+5. Follow the included setup instructions.
+6. Start ServerEtcher.
+
+## ◈ RELEASE INFORMATION
+
+| Property | Details |
+|:--|:--|
 | Project | ServerEtcher |
 | Version | 1.0.0 |
 | Build | 359 |
-| Release | Initial Release |
+| Release Type | Initial Release |
 | Category | Desktop Application |
 | License | MIT |
 
-## 🐛 Bug Reports & Feedback
+## 🗺️ DEVELOPMENT ROADMAP
 
-Found a bug or have an idea for improvement?
+The following roadmap represents potential development goals, not guaranteed release features.
 
-Please create an issue and include:
-
-- Operating system
-- ServerEtcher version
-- Steps to reproduce the issue
-- Expected behavior
-- Actual behavior
-- Screenshots or error logs, if available
-
-## 🤝 Contributing
-
-Contributions, suggestions, and improvements are welcome.
-
-1. Fork the repository.
-2. Create a new branch.
-3. Make your changes.
-4. Test your changes.
-5. Submit a Pull Request.
-
-Please review the contribution guidelines before submitting major changes.
-
-## 🗺️ Roadmap
-
-- [ ] Improve the desktop experience
-- [ ] Expand server configuration options
-- [ ] Improve error handling and diagnostics
-- [ ] Add more management capabilities
-- [ ] Improve documentation
-- [ ] Expand platform compatibility
-
-## 📄 License
-
-ServerEtcher is distributed under the **MIT License**.
-
-See [LICENSE](LICENSE) for details.
-
----
-
-<p align="center">
-  <strong>ServerEtcher</strong>
-  <br>
-  Built to make server management simpler.
-  <br><br>
-  <sub>Version 1.0.0 · Build 359</sub>
-</p>
+- [ ] Refine the desktop interface
+- [ ] Expand server configuration capabilities
+- [ ] Improve diagnostics and error reporting
+- [ ] Extend server
