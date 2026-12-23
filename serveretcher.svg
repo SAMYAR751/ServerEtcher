@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="512"
+     height="512"
+     viewBox="0 0 512 512">
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18221D"/>
+      <stop offset="100%" stop-color="#080D0B"/>
+    </linearGradient>
+
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D7FF76"/>
+      <stop offset="50%" stop-color="#B7FF35"/>
+      <stop offset="100%" stop-color="#75D91B"/>
+    </linearGradient>
+
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34443A"/>
+      <stop offset="100%" stop-color="#17221B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- App background -->
+  <rect x="16" y="16" width="480" height="480" rx="112"
+        fill="url(#bg)"/>
+
+  <!-- Subtle background details -->
+  <g opacity="0.12" stroke="#B7FF35" stroke-width="2">
+    <path d="M75 150 H145 M367 362 H437"/>
+    <path d="M105 105 V145 M407 367 V407"/>
+  </g>
+
+  <!-- Server body -->
+  <g transform="translate(0 4)">
+    <rect x="111" y="105" width="290" height="92" rx="25"
+          fill="url(#metal)" stroke="#526454" stroke-width="3"/>
+
+    <rect x="111" y="210" width="290" height="92" rx="25"
+          fill="url(#metal)" stroke="#526454" stroke-width="3"/>
+
+    <rect x="111" y="315" width="290" height="92" rx="25"
+          fill="url(#metal)" stroke="#526454" stroke-width="3"/>
+
+    <!-- Server indicator lights -->
+    <g fill="#B7FF35" filter="url(#glow)">
+      <circle cx="151" cy="151" r="8"/>
+      <circle cx="151" cy="256" r="8"/>
+      <circle cx="151" cy="361" r="8"/>
+    </g>
+
+    <!-- Server slots -->
+    <g fill="#647568">
+      <rect x="181" y="139" width="105" height="8" rx="4"/>
+      <rect x="181" y="154" width="72" height="6" rx="3"/>
+
+      <rect x="181" y="244" width="105" height="8" rx="4"/>
+      <rect x="181" y="259" width="72" height="6" rx="3"/>
+
+      <rect x="181" y="349" width="105" height="8" rx="4"/>
+      <rect x="181" y="364" width="72" height="6" rx="3"/>
+    </g>
+
+    <!-- Connection indicators -->
+    <g fill="#B7FF35" opacity="0.9">
+      <rect x="337" y="139" width="26" height="8" rx="4"/>
+      <rect x="337" y="244" width="26" height="8" rx="4"/>
+      <rect x="337" y="349" width="26" height="8" rx="4"/>
+    </g>
+  </g>
+
+  <!-- Central etching / lightning mark -->
+  <path d="M300 177
+           L237 269
+           H279
+           L215 350
+           L319 244
+           H272
+           Z"
+        fill="url(#neon)"
+        stroke="#D7FF76"
+        stroke-width="3"
+        stroke-linejoin="round"
+        filter="url(#glow)"/>
+
+  <!-- Small highlight -->
+  <path d="M300 177 L272 244"
+        fill="none"
+        stroke="#F0FFD0"
+        stroke-width="5"
+        stroke-linecap="round"
+        opacity="0.8"/>
+
+</svg>
