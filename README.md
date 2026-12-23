@@ -25,7 +25,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/VERSION-1.0.0-8B5CF6?style=flat-square">
-  <img src="https://img.shields.io/badge/BUILD-359-3B82F6?style=flat-square">
+  <img src="https://img.shields.io/badge/BUILD-361-3B82F6?style=flat-square">
   <img src="https://img.shields.io/badge/LICENSE-MIT-22C55E?style=flat-square">
   <img src="https://img.shields.io/badge/STATUS-INITIAL%20RELEASE-64748B?style=flat-square">
 </p>
@@ -112,7 +112,7 @@ The latest available version can be found on the Releases page.
 |:--|:--|
 | Project | ServerEtcher |
 | Version | 1.0.0 |
-| Build | 359 |
+| Build | 361 |
 | Release Type | Initial Release |
 | Category | Desktop Application |
 | License | MIT |
